@@ -1,0 +1,74 @@
+[
+  {
+    "map": "metalColor",
+    "original": "rusty_metal_02_diff.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rusty_metal_02",
+    "sha256": "adaf094391518b6afe787a123942110aa88ef521c844f970b124420f5ed5d3d9",
+    "processing": "512px JPEG; metal diffuse desaturated for brass tint"
+  },
+  {
+    "map": "metalNormal",
+    "original": "rusty_metal_02_nor_gl.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rusty_metal_02",
+    "sha256": "995197a62cac6fbb000e6e6591a3330a3b77ef069c4ac58f505b586b9bdbd97b",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "metalRough",
+    "original": "rusty_metal_02_rough.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rusty_metal_02",
+    "sha256": "178deb5896232f0498555676e55a3be1d6d197e2211d8d17cb8386a868bfd54a",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "woodColor",
+    "original": "walnut_veneer_diff.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/walnut_veneer",
+    "sha256": "d8c971e403b185b5c350d1e6fa75c3e7fcc36130781c7686263f6bcd23ac4db1",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "woodNormal",
+    "original": "walnut_veneer_nor_gl.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/walnut_veneer",
+    "sha256": "de823c2e9942ea77caeddab08add49688a9792b79aac496640fecaee9fbcb5c4",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "woodRough",
+    "original": "walnut_veneer_rough.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/walnut_veneer",
+    "sha256": "5cb9d78ec685155d2b66a1db01abc61049d00953d783d0c78d829512de9ab0b4",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "plasterColor",
+    "original": "plastered_wall_02_diff.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/plastered_wall_02",
+    "sha256": "0a316ffd3f953a902325c06afb5a5863bbf71d13a353f9d85378562adca79603",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "plasterNormal",
+    "original": "plastered_wall_02_nor_gl.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/plastered_wall_02",
+    "sha256": "0f1b4ea0c4707ea133f133c020923bddd8610a43a153281dad15d49f39ad9624",
+    "processing": "512px JPEG"
+  },
+  {
+    "map": "plasterRough",
+    "original": "plastered_wall_02_rough.jpg",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/plastered_wall_02",
+    "sha256": "6c317c0e647b02259601690bd33501bbc825858c6d1715cd0f8f46a5b51f6db4",
+    "processing": "512px JPEG"
+  }
+]

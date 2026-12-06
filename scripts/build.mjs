@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const read=p=>readFileSync(resolve(root,p),'utf8');
+let engine=read('assets/three.module.js');
+const match=engine.match(/export\s*\{([^}]+)\};?\s*$/);
+if(!match)throw new Error('Unable to find vendored Three.js exports');
+const symbols=match[1].split(',').map(term=>{const bits=term.trim().split(' as ');return bits.at(-1)+':'+bits[0];});
+engine=engine.slice(0,match.index)+'\nconst SHADOW_THREE={'+symbols.join(',')+'};\n';
+const textureNames=['metalColor','metalNormal','metalRough','woodColor','woodNormal','woodRough','plasterColor','plasterNormal','plasterRough'];
+const textures=Object.fromEntries(textureNames.map(n=>[n,'data:image/jpeg;base64,'+readFileSync(resolve(root,'assets',n+'.jpg')).toString('base64')]));
+const app='const TEXTURES='+JSON.stringify(textures)+';\n'+['models.js','gameplay.js','app.js'].map(read).join('\n');
+const html=read('index.template.html').replace('<head>','<head><!-- Three.js license: '+read('LICENSE-THREE.txt')+' -->').replace('/* ENGINE */',()=>engine).replace('/* APP */',()=>app);
+mkdirSync(resolve(root,'dist'),{recursive:true});writeFileSync(resolve(root,'dist/index.html'),html);
+console.log(`Built dist/index.html (${Buffer.byteLength(html)} bytes; engine and textures embedded)`);

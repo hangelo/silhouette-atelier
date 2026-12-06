@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "checks": "finite meshes and normals; unclipped recognizable targets; independent pieces change the shadow; combined projection equals union; abstract solids closed",
+  "results": [
+    {
+      "study": "key",
+      "pieces": 1,
+      "triangles": 2076,
+      "shadowPixels": 2217
+    },
+    {
+      "study": "cup",
+      "pieces": 1,
+      "triangles": 2144,
+      "shadowPixels": 6093
+    },
+    {
+      "study": "chair",
+      "pieces": 1,
+      "triangles": 156,
+      "shadowPixels": 4997
+    },
+    {
+      "study": "boat",
+      "pieces": 2,
+      "triangles": 328,
+      "shadowPixels": 4330
+    },
+    {
+      "study": "fish",
+      "pieces": 2,
+      "triangles": 216,
+      "shadowPixels": 4202
+    },
+    {
+      "study": "rabbit",
+      "pieces": 2,
+      "triangles": 560,
+      "shadowPixels": 4960
+    }
+  ]
+}

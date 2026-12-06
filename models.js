@@ -1,0 +1,30 @@
+// Original authored geometry. No third-party game models or silhouettes.
+function makePuzzleModels(T,materials,light){
+ const {brass,wood,ceramic,copper}=materials;
+ const catalog=[{id:'key',name:'The brass key',type:'single'},{id:'cup',name:'Morning cup',type:'single'},{id:'chair',name:'A quiet chair',type:'single'},{id:'boat',name:'Set sail',type:'pair'},{id:'fish',name:'Below the surface',type:'pair'},{id:'rabbit',name:'Moonlit rabbit',type:'pair'}];
+ function mesh(root,geometry,material,x=0,y=0,z=0,rx=0,ry=0,rz=0){const m=new T.Mesh(geometry,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=m.receiveShadow=true;root.add(m);return m;}
+ function block(g,w,h,d,x,y,z,mat=wood){return mesh(g,new T.BoxGeometry(w,h,d),mat,x,y,z);}
+ function key(){const g=new T.Group();const bow=mesh(g,new T.TorusGeometry(.255,.048,12,64),brass,-.52);bow.scale.y=1.25;mesh(g,new T.CylinderGeometry(.049,.049,1.02,28),brass,.22,0,0,0,0,Math.PI/2);for(const [x,r,d] of [[-.23,.074,.07],[-.14,.065,.045],[.7,.066,.055]])mesh(g,new T.CylinderGeometry(r,r,d,28),brass,x,0,0,0,0,Math.PI/2);const s=new T.Shape();s.moveTo(.49,-.025);for(const [x,y] of [[.73,-.025],[.73,-.30],[.65,-.30],[.65,-.22],[.59,-.22],[.59,-.30],[.49,-.30]])s.lineTo(x,y);s.closePath();mesh(g,new T.ExtrudeGeometry(s,{depth:.07,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.008,bevelThickness:.008}),brass,0,0,-.035);return g;}
+ function cup(){const g=new T.Group();const profile=[[0,-.42],[.30,-.42],[.37,-.37],[.4,-.20],[.43,.38],[.42,.43],[.37,.43],[.36,.36],[.32,-.25],[.28,-.32],[0,-.32]].map(p=>new T.Vector2(...p));mesh(g,new T.LatheGeometry(profile,64),ceramic);const h=mesh(g,new T.TorusGeometry(.27,.065,12,36,Math.PI),ceramic,.37,.01,0,0,0,-Math.PI/2);h.scale.x=1.05;return g;}
+ function chair(){const g=new T.Group();block(g,.86,.10,.64,0,-.05,0);for(const x of [-.33,.33])for(const z of [-.23,.23])block(g,.075,.67,.075,x,-.43,z);for(const x of [-.33,.33]){block(g,.075,.70,.075,x,.35,-.23);block(g,.045,.04,.49,x,-.46,0);}block(g,.73,.12,.075,0,.66,-.23);for(const x of [-.17,0,.17])block(g,.045,.48,.05,x,.36,-.23);return g;}
+ function round(points,r=.06){const s=new T.Shape();for(let i=0;i<points.length;i++){const prev=new T.Vector2(...points[(i+points.length-1)%points.length]),p=new T.Vector2(...points[i]),next=new T.Vector2(...points[(i+1)%points.length]);const a=p.clone().lerp(prev,r/p.distanceTo(prev)),b=p.clone().lerp(next,r/p.distanceTo(next));if(!i)s.moveTo(a.x,a.y);else s.lineTo(a.x,a.y);s.quadraticCurveTo(p.x,p.y,b.x,b.y);}s.closePath();return s.getPoints(5).map(p=>[p.x,p.y]);}
+ function clip(points,axis,value,less){const result=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],ina=less?a[axis]<=value:a[axis]>=value,inb=less?b[axis]<=value:b[axis]>=value;if(ina)result.push(a);if(ina!==inb){const t=(value-a[axis])/(b[axis]-a[axis]);result.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return result;}
+ function profiles(kind){
+  if(kind==='boat')return [round([[-1.05,-.30],[-.05,-.30],[-.05,.95],[.04,.95],[.04,-.30],[1.05,-.30],[.66,-.70],[-.70,-.70]],.016),round([[-.90,-.19],[-.10,.83],[-.10,-.13],[.11,-.13],[.11,.64],[.91,-.19]],.02)];
+  if(kind==='fish'){const p=[];for(let i=0;i<=48;i++){const a=(150-i*300/48)*Math.PI/180;p.push([.05+Math.cos(a)*.95,Math.sin(a)*.46]);}p.push([-1.10,-.56],[-.96,0],[-1.10,.56]);return [clip(p,0,-.15,false),clip(p,0,-.15,true)];}
+  const p=round([[-.75,-.70],[.65,-.70],[.75,-.58],[.60,-.45],[.38,-.40],[.52,-.10],[.60,.15],[.52,.38],[.35,.48],[.36,1.0],[.24,1.18],[.12,1.02],[.10,.58],[-.03,.64],[-.16,1.12],[-.30,1.22],[-.40,1.07],[-.26,.45],[-.48,.23],[-.65,-.15],[-.88,-.23],[-1.0,-.40],[-.90,-.55]],.065);return [clip(p,1,.23,true),clip(p,1,.23,false)];
+ }
+ function lift(x,y,z){const t=(light.z-z)/light.z;return new T.Vector3(light.x+(x-light.x)*t,light.y+(y-light.y)*t,z);}
+ function sculpture(points,depth,material,index){
+  // Every boundary vertex lies on a physical ray from the same spotlight.
+  // Varying depth creates a twisted solid; its projection retains the authored
+  // profile. Two separate solids therefore cast one continuous target shadow.
+  let contour=points.map(p=>new T.Vector2(...p));if(T.ShapeUtils.area(contour)<0)contour.reverse();const tris=T.ShapeUtils.triangulateShape(contour,[]),cx=contour.reduce((s,p)=>s+p.x,0)/contour.length,cy=contour.reduce((s,p)=>s+p.y,0)/contour.length+.40,anchor=lift(cx,cy,depth),positions=[],uvs=[],indices=[],n=contour.length;
+  for(const side of [1,-1])for(const p of contour){const z=depth+.18*Math.sin(p.x*4.8+p.y*2.3+index)+.09*Math.cos(p.y*6-p.x*2)+side*.065;const v=lift(p.x,p.y+.40,z).sub(anchor);positions.push(v.x,v.y,v.z);uvs.push((p.x+1.3)/2.6,(p.y+1.3)/2.6);}
+  for(const t of tris){indices.push(t[0],t[1],t[2],t[2]+n,t[1]+n,t[0]+n);}for(let i=0;i<n;i++){const j=(i+1)%n;indices.push(i,i+n,j+n,i,j+n,j);}
+  const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));geometry.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();geometry.computeBoundingSphere();const g=new T.Group();mesh(g,geometry,material);return {group:g,target:{p:anchor.toArray(),r:[0,0,0]}};
+ }
+ function collect(group){group.updateMatrixWorld(true);const inv=group.matrixWorld.clone().invert(),data=[];group.traverse(m=>{if(!m.isMesh)return;const mat=inv.clone().multiply(m.matrixWorld),a=m.geometry.attributes.position,ix=m.geometry.index;for(let i=0;i<(ix?ix.count:a.count);i++){const j=ix?ix.getX(i):i,v=new T.Vector3().fromBufferAttribute(a,j).applyMatrix4(mat);data.push(v.x,v.y,v.z);}});return new Float32Array(data);}
+ function create(kind){let built;if(['key','cup','chair'].includes(kind)){const g=kind==='key'?key():kind==='cup'?cup():chair();built=[{group:g,target:{p:[-.63,-1,2],r:[.14,.18,kind==='chair'?-.05:0]}}];}else built=profiles(kind).map((p,i)=>sculpture(p,i===0?2.35:1.40,i===0?brass:copper,i));return built.map((p,i)=>({...p,name:'Piece '+(i+1),verts:collect(p.group)}));}
+ return {catalog,create,collect,profiles,lift};
+}

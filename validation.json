@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-06",
+  "phoneViewport": [
+    390,
+    844
+  ],
+  "rendererTested": "software",
+  "webglTested": false,
+  "actualIPhoneTested": false,
+  "checks": {
+    "sceneReady": true,
+    "identicalTarget": true,
+    "changedPosition": true,
+    "closerToLightLarger": true,
+    "perspectiveTranslation": true,
+    "legalTarget": true,
+    "geometryBudget": true,
+    "phoneWidth": true,
+    "firstPuzzle100Percent": true,
+    "completionModal": true,
+    "nextPuzzle": true,
+    "depthSlider": true,
+    "moveDrag": true,
+    "reset": true,
+    "nudge": true
+  },
+  "perspectiveTranslation": {
+    "expectedPixels": 3.6821917808219182,
+    "observedPixels": 3.7097611985099093
+  },
+  "geometryTriangles": 2076,
+  "textureMaps": 9,
+  "applicationErrorsInFallback": [],
+  "notes": "Compatible renderer and phone-sized browser tested; actual iPhone WebGL and device FPS remain unverified.",
+  "collection": [
+    "key",
+    "cup",
+    "chair",
+    "boat",
+    "fish",
+    "rabbit"
+  ],
+  "multiObjectChecks": {
+    "independentSelection": true,
+    "combinedShadowCompleted100Percent": true,
+    "bothObjectsAutoAlign": true,
+    "portrait390x844": true,
+    "meshAndProjectionTests": "multi-object-validation.json"
+  }
+}
