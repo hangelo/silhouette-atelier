@@ -2,6 +2,19 @@
 
 An original browser game where you rotate, move and adjust the depth of 3D objects to match a projected shadow. Former working title: Shadow Architect.
 
+![Moonlit rabbit study solved: two abstract pieces cast one rabbit shadow](docs/screenshots/desktop-solved.png)
+
+| Single-object study | Paired study in progress |
+| --- | --- |
+| ![The brass key study at 8% shadow match](docs/screenshots/desktop-key.png) | ![Set sail paired study at 49% shadow match](docs/screenshots/desktop-pair.png) |
+
+<p>
+  <img src="docs/screenshots/phone-pair.png" alt="Below the surface paired study on a phone-sized screen" width="260">
+  <img src="docs/screenshots/phone-help.png" alt="How-to-play card on a phone-sized screen" width="260">
+</p>
+
+Screenshots are from desktop Chrome (WebGL2) at 1440×900 and a 390×844 phone viewport. They are not from a real device.
+
 ## Run on your laptop
 
 Install Node.js 20 or newer, open Terminal in this folder, then run:
